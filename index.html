@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOBI - מורה נהיגה בשיטה מתקדמת</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #facc15, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            border-color: #facc15;
+        }
+        #ai-image-container img {
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(250, 204, 21, 0.2);
+            border: 2px solid rgba(250, 204, 21, 0.3);
+        }
+        .loader {
+            border: 4px solid #334155;
+            border-top: 4px solid #facc15;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .yellow-glow {
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <!-- Header / Navigation -->
+    <nav class="fixed w-full z-50 glass py-4 px-6 flex justify-between items-center">
+        <div class="text-3xl font-black tracking-tighter">
+            <span class="text-yellow-400 italic">KOBI</span>
+        </div>
+        <a href="tel:0523948679" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-6 py-2 rounded-full font-bold transition yellow-glow">
+            התקשרו עכשיו
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center pt-24 px-6 hero-bg overflow-hidden text-center">
+        <h1 class="text-6xl md:text-8xl font-black mb-6 leading-tight">
+            נהיגה חכמה עם <br>
+            <span class="gradient-text">KOBI</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-300 max-w-2xl mb-10">
+            הדרך המהירה, הבטוחה והכיפית ביותר לרישיון הנהיגה שלך. שיעורי נהיגה על רכב חדיש עם יחס אישי וסבלנות ברזל.
+        </p>
+        
+        <!-- AI Generated Image Section -->
+        <div id="ai-image-section" class="relative w-full max-w-4xl mx-auto mb-16">
+            <div id="ai-image-loader" class="flex flex-col items-center justify-center py-20">
+                <div class="loader mb-4"></div>
+                <p class="text-slate-400 font-medium">מייצר תמונה ייחודית של סביבת הנהיגה שלך...</p>
+            </div>
+            <div id="ai-image-container" class="hidden">
+                <!-- Image will be injected here -->
+            </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#services" class="bg-white text-slate-900 px-8 py-4 rounded-2xl font-bold text-lg hover:bg-yellow-400 transition">השירותים שלנו</a>
+            <a href="https://wa.me/972523948679" target="_blank" class="bg-green-500 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-green-400 transition flex items-center shadow-lg shadow-green-500/20">
+                דברו איתי בוואטסאפ
+            </a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">מה מקבלים אצלי?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass p-8 rounded-3xl card-hover border-transparent transition-all">
+                    <div class="bg-yellow-400/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">זמינות גבוהה</h3>
+                    <p class="text-slate-400 leading-relaxed">לו"ז גמיש שמתאים לתלמידי תיכון, חיילים וסטודנטים. קביעת שיעורים מהירה ללא המתנות ארוכות.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl card-hover border-transparent transition-all">
+                    <div class="bg-blue-500/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">לימוד בביטחון</h3>
+                    <p class="text-slate-400 leading-relaxed">שיטות לימוד מתקדמות המפחיתות חרדת נהיגה ומקנות ביטחון מלא על הכביש מהשיעור הראשון.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl card-hover border-transparent transition-all">
+                    <div class="bg-yellow-400/20 w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">רכב חדיש ומאובזר</h3>
+                    <p class="text-slate-400 leading-relaxed">לימוד על רכב מודרני עם כל מערכות הבטיחות המתקדמות והעזרים הטכנולוגיים לנהיגה קלה.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-24 px-6 bg-slate-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6 italic text-yellow-400">Let's GO!</h2>
+            <h3 class="text-3xl font-bold mb-12">מחירים נוחים והוגנים</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-1 rounded-3xl bg-slate-800 border border-slate-700">
+                    <div class="bg-slate-900 p-10 rounded-[calc(1.5rem-1px)] h-full">
+                        <h4 class="text-xl font-bold mb-2 text-blue-400">שיעור בודד</h4>
+                        <div class="text-5xl font-black mb-4">₪180</div>
+                        <ul class="text-slate-400 space-y-2 mb-8 text-right inline-block">
+                            <li>✓ 40 דקות נטו של נהיגה</li>
+                            <li>✓ איסוף והחזרה מהבית</li>
+                            <li>✓ יחס אישי וסבלני</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="p-1 rounded-3xl bg-yellow-400 shadow-xl shadow-yellow-400/10">
+                    <div class="bg-slate-900 p-10 rounded-[calc(1.5rem-1px)] h-full">
+                        <h4 class="text-xl font-bold mb-2 text-yellow-400">חבילת "טסט ביד"</h4>
+                        <div class="text-4xl font-black mb-4 underline decoration-yellow-400">מחיר מיוחד</div>
+                        <p class="text-slate-400 mb-6">צרו קשר לקבלת הצעה משתלמת במיוחד לחבילת שיעורים מרוכזת כולל טסט פנימי.</p>
+                        <a href="tel:0523948679" class="inline-block bg-yellow-400 text-slate-900 px-6 py-2 rounded-xl font-bold">לפרטים</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-20 px-6 text-center">
+        <div class="glass max-w-3xl mx-auto p-12 rounded-4xl border-2 border-yellow-400/30">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 uppercase tracking-tighter">Ready to drive?</h2>
+            <p class="text-xl text-slate-300 mb-8">אני כאן כדי ללוות אתכם צעד אחר צעד עד הרישיון.</p>
+            <div class="text-4xl font-black mb-10 text-yellow-400 tracking-wider">052-3948679</div>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="tel:0523948679" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-10 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-yellow-400/20 transition">התקשרו לקובי</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 text-center text-slate-500 border-t border-slate-800">
+        <p>© 2025 <span class="font-bold text-slate-400">KOBI</span> - הוראת נהיגה מקצועית. כל הזכויות שמורות.</p>
+    </footer>
+
+    <script>
+        const apiKey = ""; // API Key handled by environment
+
+        async function generateHeroImage() {
+            const prompt = "A ultra-modern high-tech car steering wheel, vibrant yellow and deep blue lighting highlights, futuristic carbon fiber dashboard, driving school tools, cinematic bokeh city background, high quality, 8k, professional automotive photography.";
+            const loader = document.getElementById('ai-image-loader');
+            const container = document.getElementById('ai-image-container');
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: [{ prompt: prompt }],
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to generate image');
+
+                const result = await response.json();
+                const base64Data = result.predictions[0].bytesBase64Encoded;
+                
+                const img = document.createElement('img');
+                img.src = `data:image/png;base64,${base64Data}`;
+                img.alt = "KOBI - Driving School High Tech Steering Wheel";
+                img.className = "w-full h-auto max-h-[500px] object-cover rounded-3xl mx-auto shadow-2xl transition-opacity duration-1000 opacity-0";
+                
+                container.innerHTML = '';
+                container.appendChild(img);
+                container.classList.remove('hidden');
+                loader.classList.add('hidden');
+                
+                setTimeout(() => img.classList.remove('opacity-0'), 100);
+
+            } catch (error) {
+                console.error("Image generation failed:", error);
+                container.innerHTML = `<div class="p-20 bg-slate-800 rounded-3xl text-slate-400 border border-dashed border-yellow-400/30">
+                    <p>תמונת הרכב של KOBI בטעינה... בינתיים אפשר להתקשר!</p>
+                </div>`;
+                loader.classList.add('hidden');
+                container.classList.remove('hidden');
+            }
+        }
+
+        window.onload = generateHeroImage;
+    </script>
+</body>
+</html>index
